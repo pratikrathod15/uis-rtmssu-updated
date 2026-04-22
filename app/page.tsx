@@ -19,8 +19,8 @@ export default function Home() {
       <Programs />
 
       <WhyChoose />
-      <Banner />
       <StudentCorner />
+      <Banner />
       <Footer />
     </main>
   )

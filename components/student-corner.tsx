@@ -5,27 +5,26 @@ export default function StudentCorner() {
   const resources = [
     {
       icon: BookOpen,
-      title: 'Study Materials',
-      description: 'Access comprehensive study guides, notes, and learning resources curated by our experts',
-      href: '/resources/study',
+      title: 'Explore Programs',
+      description: 'Discover our comprehensive range of technical programs',
+      href: '/programs',
       count: '500+ Resources',
     },
     {
       icon: FileText,
-      title: 'Placement Resources',
-      description: 'Mock interviews, resume templates, and interview preparation guides to ace your placements',
-      href: '/resources/placements',
-      count: '200+ Materials',
+      title: 'Join Community',
+      description: 'Connect with thousands of aspiring tech professionals',
+      href: '/community',
+      count: '200+ Members',
     },
     {
       icon: BarChart3,
-      title: 'Progress Tracker',
-      description: 'Monitor your learning progress and get personalized recommendations for improvement',
-      href: '/resources/progress',
-      count: 'Real-time Analytics',
+      title: 'View Achievements',
+      description: 'See our students success stories and placements',
+      href: '/achievements',
+      count: 'Top Placements',
     },
   ]
-
   return (
     <section className="py-16 px-4 sm:px-6 lg:px-8 bg-background">
       <div className="max-w-7xl mx-auto">

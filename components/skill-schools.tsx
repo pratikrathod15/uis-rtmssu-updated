@@ -4,40 +4,32 @@ import Link from 'next/link'
 export default function SkillSchools() {
   const schools = [
     {
-      name: 'Web Development',
-      icon: '🌐',
-      skills: 'React, Node.js, Next.js',
+      name: 'School of Science Engineering & Technology Skills',
+      icon: '🧪',
+      skills: 'AI, Web, Cloud, Cybersecurity',
       color: 'bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200',
+      link: '/skill-schools/engineering',
     },
     {
-      name: 'Data Science',
-      icon: '📊',
-      skills: 'Python, ML, Analytics',
+      name: 'School of Management & Commerce Skills',
+      icon: '📈',
+      skills: 'Business, Finance, Marketing',
       color: 'bg-gradient-to-br from-green-50 to-green-100 border-green-200',
+      link: '/skill-schools/management',
     },
     {
-      name: 'Cloud Computing',
-      icon: '☁️',
-      skills: 'AWS, Azure, GCP',
+      name: 'School of Humanities Skills',
+      icon: '📚',
+      skills: 'Psychology, Sociology, Communication',
       color: 'bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200',
+      link: '/skill-schools/humanities',
     },
     {
-      name: 'Mobile Development',
-      icon: '📱',
-      skills: 'iOS, Android, Flutter',
+      name: 'Design & Creative Skills',
+      icon: '🎨',
+      skills: 'UI/UX, Graphic Design, Media',
       color: 'bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200',
-    },
-    {
-      name: 'AI & ML',
-      icon: '🤖',
-      skills: 'Deep Learning, NLP, CV',
-      color: 'bg-gradient-to-br from-red-50 to-red-100 border-red-200',
-    },
-    {
-      name: 'Cybersecurity',
-      icon: '🔒',
-      skills: 'Security, Ethical Hacking',
-      color: 'bg-gradient-to-br from-yellow-50 to-yellow-100 border-yellow-200',
+      link: '/skill-schools/design',
     },
   ]
 
@@ -58,7 +50,7 @@ export default function SkillSchools() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {schools.map((school) => (
-            <Link key={school.name} href="/skill-schools">
+            <Link key={school.name} href={school.link}>
               <div className={`${school.color} border rounded-2xl p-8 hover:shadow-lg transition-all cursor-pointer h-full`}>
                 <div className="text-5xl mb-4">{school.icon}</div>
                 <h3 className="text-xl font-semibold text-foreground mb-2">
