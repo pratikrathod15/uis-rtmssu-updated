@@ -1,41 +1,52 @@
-const express = require("express");
-const app = express();
+const express = require('express')
+const cors = require('cors')
+const db = require('./db')
 
-app.use(express.json());
+const app = express()
 
-// SIMPLE DATA (no DB needed)
-const centres = [
-  {
-    name: "Pune",
-    slug: "pune",
-    description: "Pune campus with modern infrastructure and industry exposure",
-    programs: ["B.Tech", "BBA", "M.Tech"]
-  },
-  {
-    name: "Mumbai",
-    slug: "mumbai",
-    description: "Mumbai campus focused on business and finance",
-    programs: ["MBA", "B.Com"]
-  }
-];
+app.use(cors())
+app.use(express.json())
 
-// ROUTE 1: GET ALL CENTRES
-app.get("/api/centres", (req, res) => {
-  res.json(centres);
-});
+// ✅ ADD THIS HERE (VERY IMPORTANT)
+db.run(`
+  CREATE TABLE IF NOT EXISTS inquiries (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT,
+    email TEXT,
+    message TEXT
+  )
+`)
 
-// ROUTE 2: GET SINGLE CENTRE
-app.get("/api/centres/:slug", (req, res) => {
-  const centre = centres.find(c => c.slug === req.params.slug);
+/* =========================
+   GET → Fetch Inquiries
+========================= */
+app.get('/api/inquiries', (req, res) => {
+  db.all('SELECT * FROM inquiries', [], (err, rows) => {
+    if (err) {
+      return res.status(500).json(err.message)
+    }
+    res.json(rows)
+  })
+})
 
-  if (!centre) {
-    return res.status(404).json({ message: "Centre not found" });
-  }
+/* =========================
+   POST → Save Inquiry
+========================= */
+app.post('/api/inquiry', (req, res) => {
+  const { name, email, message } = req.body
 
-  res.json(centre);
-});
+  db.run(
+    'INSERT INTO inquiries (name, email, message) VALUES (?, ?, ?)',
+    [name, email, message],
+    function (err) {
+      if (err) {
+        return res.status(500).json(err.message)
+      }
+      res.json({ message: "Saved successfully", id: this.lastID })
+    }
+  )
+})
 
-// START SERVER
 app.listen(5000, () => {
-  console.log("Server running on http://localhost:5000");
-});
+  console.log('Server running on port 5000')
+})
